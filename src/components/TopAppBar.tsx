@@ -11,7 +11,7 @@ export function TopAppBar({ onToggleTheme, ...props }: { onToggleTheme: () => vo
     return (
         <div className="navbar flex justify-between items-center w-full px-4">
             <span className="flex-1"></span>
-            <h1 className="text-2xl font-bold">Turnfest Notenrechner</h1>
+            <h1 className="text-2xl font-bold">Notenrechner</h1>
             <span className="flex-1 flex justify-end ">
                 <label className="toggle text-base-content">
                     <input type="checkbox" onChange={toggleTheme}

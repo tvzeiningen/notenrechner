@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { TopAppBar } from './components/NavBar';
+import { TopAppBar } from './components/TopAppBar';
 import Router, { useRoute } from './screens/Router';
 import Dock from './components/Dock';
 
