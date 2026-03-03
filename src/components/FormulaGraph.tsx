@@ -1,5 +1,6 @@
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { DisciplineFormula, Distance, Formula, Points, Time } from "../types";
+import { Mars, Venus } from "lucide-react";
 
 // this component is mostly AI generated
 
@@ -49,12 +50,60 @@ export default function FormulaGraph({ discipline, underground }: {
                     ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
                     label={{ value: "Note", angle: -90, position: "insideLeft", offset: 10 }}
                 />
-                <Tooltip labelFormatter={(value) => `Leistung: ${value}`} />
+                <GradeToolTip />
                 <Legend verticalAlign="top" align="right" />
                 <Line type="linear" dataKey="Turner" stroke="#3b82f6" dot={false} />
                 <Line type="linear" dataKey="Turnerin" stroke="#ec4899" dot={false} />
             </LineChart>
         </ResponsiveContainer>
+    );
+}
+
+function GradeToolTip() {
+    return (
+        <Tooltip
+            labelFormatter={(value) => `⚡ ${value}`}
+            formatter={(value, name) => [value, name === "Turner" ? "TU" : "TI"]}
+            contentStyle={{
+                backgroundColor: "color-mix(in srgb, canvas 85%, transparent)",
+                border: "1px solid color-mix(in srgb, canvastext 15%, transparent)",
+                borderRadius: "8px",
+                padding: "4px 10px",
+                fontSize: "12px",
+            }}
+            itemStyle={{ padding: "1px 0" }}
+            content={({ active, payload, label }) => {
+                if (!active || !payload?.length) return null;
+                const tu = payload.find(p => p.dataKey === "Turner");
+                const ti = payload.find(p => p.dataKey === "Turnerin");
+                return (
+                    <div style={{
+                        backgroundColor: "color-mix(in srgb, canvas 90%, transparent)",
+                        border: "1px solid color-mix(in srgb, canvastext 12%, transparent)",
+                        borderRadius: "8px",
+                        padding: "5px 10px",
+                        fontSize: "12px",
+                        display: "flex",
+                        gap: "10px",
+                        alignItems: "center",
+                        backdropFilter: "blur(4px)",
+                    }}>
+                        <span style={{ color: "canvastext", opacity: 0.6 }}>Leistung: {label}</span>
+                        Noten: 
+                        {tu && (
+                            <span style={{ color: "#3b82f6", fontWeight: 600, display: "flex", alignItems: "center", gap: 3 }}>
+                                <Mars size={13} fill="#3b82f6" strokeWidth={3} />{tu.value}
+                            </span>
+                        )}
+                        {ti && (
+                            <span style={{ color: "#ec4899", fontWeight: 600, display: "flex", alignItems: "center", gap: 3 }}>
+                                <Venus size={13} fill="#ec4899" />{ti.value}
+                            </span>
+                        )}
+                    </div>
+                );
+            }}
+        />
     );
 }
 
