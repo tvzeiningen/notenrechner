@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import type { DisciplineFormula, Gender, Time, Distance, Formula } from "../types";
 import { Mars, Venus } from "lucide-react";
 import BaseForm from "./BaseForm";
+import FormulaGraph from "./FormulaGraph";
 
 export function AthleticsForm({ discipline }: { discipline: DisciplineFormula<Time | Distance> }) {
   const [gender, setGender] = useState<Gender>("female");
@@ -55,5 +56,8 @@ export function AthleticsForm({ discipline }: { discipline: DisciplineFormula<Ti
     }
 
     {formula && <BaseForm formula={formula} />}
+    {/* key forces remount so FormulaGraph recomputes xMin/xMax on underground change */}
+    <FormulaGraph key={underground} discipline={discipline} underground={underground} />
+
   </>);
 }
