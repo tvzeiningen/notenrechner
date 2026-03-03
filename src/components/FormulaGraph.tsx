@@ -16,12 +16,11 @@ export default function FormulaGraph({ discipline, underground }: {
 
     const { male, female } = formulas;
 
-    const xMinM = reverseLinear(male)(0);
-    const xMaxM = reverseLinear(male)(10);
-    const xMinF = reverseLinear(female)(0);
-    const xMaxF = reverseLinear(female)(10);
-    const xMin = Math.max(0, Math.min(xMinM, xMinF));
-    const xMax = Math.max(xMaxM, xMaxF);
+    const xBoundsM = [reverseLinear(male)(0), reverseLinear(male)(10)];
+    const xBoundsF = [reverseLinear(female)(0), reverseLinear(female)(10)];
+
+    const xMin = Math.max(0, Math.min(...xBoundsM, ...xBoundsF));
+    const xMax = Math.max(...xBoundsM, ...xBoundsF);
 
     const POINTS = 50;
 
